@@ -12,7 +12,6 @@ const studentSchema = new mongoose.Schema({
     email: {
         type: String,
         required: [true, "Email is required"],
-        unique: true,
         lowercase: true,
         trim: true,
         match: [
@@ -27,10 +26,13 @@ const studentSchema = new mongoose.Schema({
         trim: true
     },
 
-    createdAt: {
-        type: Date,
-        default: Date.now
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
+}, {
+    timestamps: true
 });
 
 module.exports = mongoose.model("Student", studentSchema);

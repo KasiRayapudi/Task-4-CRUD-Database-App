@@ -12,77 +12,160 @@
     <header class="header">
         <div class="container">
             <h1>Student Management System</h1>
-            <p>Manage student records efficiently</p>
+            <p>Secure Student Management Portal</p>
         </div>
     </header>
 
     <main class="container">
 
-        <!-- Add Student Form -->
-        <section class="form-section">
-            <h2 id="formTitle">Add New Student</h2>
+        <!-- Authentication Section -->
+        <section id="authSection" class="form-section">
 
-            <form id="studentForm">
+            <!-- Login Form -->
+            <div id="loginSection">
+                <h2>Login</h2>
 
-                <input type="hidden" id="studentId">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail"
+                               placeholder="Enter your email" required>
+                    </div>
 
-                <div class="form-group">
-                    <label for="name">Student Name</label>
-                    <input type="text" id="name"
-                           placeholder="Enter student name"
-                           minlength="3" required>
-                </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword"
+                               placeholder="Enter your password" required>
+                    </div>
 
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email"
-                           placeholder="Enter email address"
-                           required>
-                </div>
+                    <button type="submit">Login</button>
+                </form>
 
-                <div class="form-group">
-                    <label for="course">Course</label>
-                    <input type="text" id="course"
-                           placeholder="Enter course"
-                           required>
-                </div>
+                <p>Don't have an account?
+                    <button type="button" id="showRegisterBtn">
+                        Register
+                    </button>
+                </p>
+            </div>
 
-                <button type="submit" id="submitBtn">
-                    Add Student
-                </button>
+            <!-- Registration Form -->
+            <div id="registerSection" hidden>
+                <h2>Create Account</h2>
 
-                <button type="button" id="cancelBtn"
-                        class="cancel-btn" hidden>
-                    Cancel Edit
-                </button>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName"
+                               placeholder="Enter your name"
+                               minlength="3" required>
+                    </div>
 
-            </form>
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail"
+                               placeholder="Enter your email" required>
+                    </div>
 
-            <p id="message" role="status"></p>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword"
+                               placeholder="Minimum 6 characters"
+                               minlength="6" required>
+                    </div>
+
+                    <button type="submit">Register</button>
+                </form>
+
+                <p>Already have an account?
+                    <button type="button" id="showLoginBtn">
+                        Login
+                    </button>
+                </p>
+            </div>
+
+            <p id="authMessage" role="status"></p>
         </section>
 
-        <!-- Student List -->
-        <section class="students-section">
-            <h2>Student Records</h2>
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" hidden>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Course</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+            <div class="dashboard-header">
+                <div>
+                    <h2>Student Dashboard</h2>
+                    <p>Welcome, <span id="loggedInUser"></span>!</p>
+                </div>
 
-                    <tbody id="studentList">
-                        <tr>
-                            <td colspan="4">Loading students...</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <button type="button" id="logoutBtn">
+                    Logout
+                </button>
             </div>
+
+            <!-- Add Student Form -->
+            <section class="form-section">
+                <h2 id="formTitle">Add New Student</h2>
+
+                <form id="studentForm">
+
+                    <input type="hidden" id="studentId">
+
+                    <div class="form-group">
+                        <label for="name">Student Name</label>
+                        <input type="text" id="name"
+                               placeholder="Enter student name"
+                               minlength="3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="Enter email address"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Course</label>
+                        <input type="text" id="course"
+                               placeholder="Enter course" required>
+                    </div>
+
+                    <button type="submit" id="submitBtn">
+                        Add Student
+                    </button>
+
+                    <button type="button" id="cancelBtn"
+                            class="cancel-btn" hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+                <p id="message" role="status"></p>
+            </section>
+
+            <!-- Student List -->
+            <section class="students-section">
+                <h2>My Student Records</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentList">
+                            <tr>
+                                <td colspan="4">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
         </section>
 
     </main>

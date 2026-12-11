@@ -3,21 +3,31 @@ const express = require("express");
 const router = express.Router();
 
 const Student = require("../models/Student");
+const authMiddleware = require("../middleware/authMiddleware");
 
-// GET: Fetch all students
+// Protect every route below this point
+router.use(authMiddleware);
+
+// GET: Fetch only the logged-in user's students
 router.get("/", async (req, res) => {
     try {
-        const students = await Student.find();
+        const students = await Student.find({
+            user: req.user.userId
+        });
+
         res.status(200).json(students);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
 });
 
-// GET: Fetch student by ID
+// GET: Fetch a specific student belonging to the logged-in user
 router.get("/:id", async (req, res) => {
     try {
-        const student = await Student.findById(req.params.id);
+        const student = await Student.findOne({
+            _id: req.params.id,
+            user: req.user.userId
+        });
 
         if (!student) {
             return res.status(404).json({
@@ -33,10 +43,18 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-// POST: Add student
+// POST: Add a student to the logged-in user's account
 router.post("/", async (req, res) => {
     try {
-        const student = new Student(req.body);
+        const { name, email, course } = req.body;
+
+        const student = new Student({
+            name,
+            email,
+            course,
+            user: req.user.userId
+        });
+
         const savedStudent = await student.save();
 
         res.status(201).json(savedStudent);
@@ -47,12 +65,19 @@ router.post("/", async (req, res) => {
     }
 });
 
-// PUT: Update student
+// PUT: Update only the logged-in user's student
 router.put("/:id", async (req, res) => {
     try {
-        const updatedStudent = await Student.findByIdAndUpdate(
-            req.params.id,
-            req.body,
+        const { name, email, course } = req.body;
+
+        const updatedStudent = await Student.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user.userId
+            },
+            {
+                $set: { name, email, course }
+            },
             {
                 new: true,
                 runValidators: true
@@ -73,12 +98,13 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-// DELETE: Delete student
+// DELETE: Delete only the logged-in user's student
 router.delete("/:id", async (req, res) => {
     try {
-        const deletedStudent = await Student.findByIdAndDelete(
-            req.params.id
-        );
+        const deletedStudent = await Student.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user.userId
+        });
 
         if (!deletedStudent) {
             return res.status(404).json({
